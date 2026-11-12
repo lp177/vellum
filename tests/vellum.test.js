@@ -122,6 +122,23 @@ describe('text field', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true')
     input.value = 'ok'; expect(validateField(f)).toBe(true)
   })
+  it("titles a select with its label and full choice, kept current, never over the author's own title", () => {
+    document.body.innerHTML = `<div class="v-field v-field--select"><select class="v-field__input" id="l"><option>Auto (the answer's language)</option><option value="en">English</option></select><label class="v-field__label" for="l">Mail and
+      notification in</label><span class="v-field__line"></span></div>
+      <div class="v-field v-field--select v-field--no-float"><select class="v-field__input" aria-label="Sort"><option>Newest</option></select><span class="v-field__line"></span></div>
+      <label class="v-field v-field--select"><select class="v-field__input" title="Mine"><option>A</option></select><span class="v-field__label">B</span></label>`
+    const [f, g, h] = document.querySelectorAll('.v-field'), s = f.querySelector('select')
+    const detach = attachField(f); attachField(g); attachField(h)
+    expect(s.title).toBe("Mail and notification in: Auto (the answer's language)")
+    s.value = 'en'; s.dispatchEvent(new Event('pointerover')) // set by a framework: no change event
+    expect(s.title).toBe('Mail and notification in: English')
+    s.options[1].textContent = 'Anglais'; s.dispatchEvent(new Event('change'))
+    expect(s.title).toBe('Mail and notification in: Anglais')
+    expect(g.querySelector('select').title).toBe('Sort: Newest')
+    expect(h.querySelector('select').title).toBe('Mine')
+    detach()
+    expect(s.hasAttribute('title')).toBe(false)
+  })
 })
 
 describe('slider', () => {

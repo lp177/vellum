@@ -276,18 +276,37 @@ function S(e) {
 		let t = e.querySelector(".v-field__input");
 		if (!t) return null;
 		let n = e.querySelector(".v-field__counter"), r = e.hasAttribute("data-v-auto-validate"), i = () => {
-			n && (n.textContent = t.maxLength > 0 ? `${t.value.length}/${t.maxLength}` : String(t.value.length)), t.tagName === "TEXTAREA" && (t.style.height = "auto", t.style.height = t.scrollHeight + "px"), r && C(e);
+			n && (n.textContent = t.maxLength > 0 ? `${t.value.length}/${t.maxLength}` : String(t.value.length)), t.tagName === "TEXTAREA" && (t.style.height = "auto", t.style.height = t.scrollHeight + "px"), r && w(e);
 		};
-		return i(), g(h(t, "input", i));
+		return i(), g(h(t, "input", i), t.tagName === "SELECT" ? C(e, t) : null);
 	});
 }
-function C(e) {
+function C(e, t) {
+	let n = null, r = (e) => (e || "").replace(/\s+/g, " ").trim(), i = () => {
+		try {
+			return t.matches(":open");
+		} catch {
+			return !1;
+		}
+	}, a = () => {
+		let a = t.getAttribute("title");
+		if (a !== null && a !== n) return;
+		let o = r(e.querySelector(".v-field__label")?.textContent) || r(t.getAttribute("aria-label")), s = [...t.selectedOptions].map((e) => r(e.label || e.textContent)).filter(Boolean).join(", ");
+		n = !s || i() ? null : o ? `${o}: ${s}` : s, n === null ? t.removeAttribute("title") : n !== a && t.setAttribute("title", n);
+	};
+	a();
+	let o = g(h(t, "change", a), h(t, "input", a), h(t, "pointerover", a), h(t, "focus", a));
+	return () => {
+		o(), n !== null && t.getAttribute("title") === n && t.removeAttribute("title");
+	};
+}
+function w(e) {
 	let t = e.querySelector(".v-field__input"), n = t.checkValidity();
 	e.classList.toggle("is-invalid", !n), t.setAttribute("aria-invalid", String(!n));
 	let r = e.querySelector(".v-field__error");
 	return r && !n && !r.dataset.static && (r.textContent = t.validationMessage), n;
 }
-function w(e) {
+function T(e) {
 	return m(e, "tabs", () => {
 		let t = e.classList.contains("v-tabs--nav"), n = () => [...e.querySelectorAll(":scope > .v-tab")], r = e.querySelector(":scope > .v-tabs__bar");
 		r || (r = document.createElement("span"), r.className = "v-tabs__bar", r.setAttribute("aria-hidden", "true"), e.appendChild(r));
@@ -364,7 +383,7 @@ function w(e) {
 		return _?.observe(e), e.vSelect = (e) => d(e >= 0 ? n()[e] ?? null : null), g(h(e, "click", p), t ? null : h(e, "keydown", m), h(r, "transitionend", f), () => _?.disconnect(), ...i);
 	});
 }
-function T(e) {
+function E(e) {
 	return m(e, "menu", () => {
 		let t = e.getAttribute("aria-multiselectable") === "true", n = () => [...e.querySelectorAll(".v-item:not([aria-disabled=\"true\"])")];
 		for (let t of e.querySelectorAll(".v-item")) t.hasAttribute("role") || t.setAttribute("role", "option"), t.hasAttribute("aria-selected") || t.setAttribute("aria-selected", "false");
@@ -409,21 +428,21 @@ function T(e) {
 		}));
 	});
 }
-function E(e, { modal: t = !0 } = {}) {
+function D(e, { modal: t = !0 } = {}) {
 	e.classList.remove("is-closing"), e.open || (t ? e.showModal() : e.show()), m(e, "dialog", () => g(h(e, "cancel", (t) => {
-		t.preventDefault(), e.hasAttribute("data-v-modal") || D(e);
+		t.preventDefault(), e.hasAttribute("data-v-modal") || O(e);
 	}), h(e, "click", (t) => {
 		if (t.target.closest("[data-v-dialog-close]")) {
-			D(e, t.target.closest("[data-v-dialog-close]").getAttribute("data-v-dialog-close") || "");
+			O(e, t.target.closest("[data-v-dialog-close]").getAttribute("data-v-dialog-close") || "");
 			return;
 		}
 		if (t.target === e && !e.hasAttribute("data-v-modal")) {
 			let n = e.getBoundingClientRect();
-			(t.clientX < n.left || t.clientX > n.right || t.clientY < n.top || t.clientY > n.bottom) && D(e);
+			(t.clientX < n.left || t.clientX > n.right || t.clientY < n.top || t.clientY > n.bottom) && O(e);
 		}
 	}))), e.querySelector("[autofocus], .v-dialog__buttons .v-button:last-child")?.focus();
 }
-function D(e, t = "") {
+function O(e, t = "") {
 	if (!e.open || e.classList.contains("is-closing")) return;
 	let n = typeof matchMedia == "function" && matchMedia("(prefers-reduced-motion: reduce)").matches, r = () => {
 		e.classList.remove("is-closing"), e.close(t);
@@ -440,15 +459,15 @@ function D(e, t = "") {
 	}
 	Promise.all(i.map((e) => e.finished.catch(() => {}))).then(r);
 }
-var O = null, k = 0;
-function A(e, { duration: t = 3e3, action: n = null, capsule: r = !1, copy: i = !1 } = {}) {
-	O || (O = document.createElement("div"), O.className = "v-toast", O.setAttribute("role", "status"), O.setAttribute("aria-live", "polite"), document.body.appendChild(O)), clearTimeout(k), O.classList.toggle("v-toast--capsule", r), O.replaceChildren();
+var k = null, A = 0;
+function j(e, { duration: t = 3e3, action: n = null, capsule: r = !1, copy: i = !1 } = {}) {
+	k || (k = document.createElement("div"), k.className = "v-toast", k.setAttribute("role", "status"), k.setAttribute("aria-live", "polite"), document.body.appendChild(k)), clearTimeout(A), k.classList.toggle("v-toast--capsule", r), k.replaceChildren();
 	let a = document.createElement("span");
-	if (a.className = "v-toast__text", a.textContent = e, O.appendChild(a), n) {
+	if (a.className = "v-toast__text", a.textContent = e, k.appendChild(a), n) {
 		let e = document.createElement("button");
 		e.className = "v-button v-toast__action", e.textContent = n.label, e.addEventListener("click", () => {
-			n.onClick?.(), M();
-		}), O.appendChild(e), _(e);
+			n.onClick?.(), N();
+		}), k.appendChild(e), _(e);
 	}
 	if (i) {
 		let t = typeof i == "string" ? i : e, n = document.createElement("button");
@@ -458,14 +477,14 @@ function A(e, { duration: t = 3e3, action: n = null, capsule: r = !1, copy: i = 
 		};
 		r("content_copy", "Copy");
 		let o = async () => {
-			let e = await j(t);
+			let e = await M(t);
 			r(e ? "check" : "content_copy", e ? "Copied" : "Copy failed");
 		};
-		a.classList.add("v-toast__text--copy"), a.title = "Click to copy", a.addEventListener("click", o), n.addEventListener("click", o), O.appendChild(n), v(n);
+		a.classList.add("v-toast__text--copy"), a.title = "Click to copy", a.addEventListener("click", o), n.addEventListener("click", o), k.appendChild(n), v(n);
 	}
-	return requestAnimationFrame(() => O.classList.add("is-open")), t > 0 && t !== Infinity && (k = setTimeout(M, t)), { hide: M };
+	return requestAnimationFrame(() => k.classList.add("is-open")), t > 0 && t !== Infinity && (A = setTimeout(N, t)), { hide: N };
 }
-async function j(e) {
+async function M(e) {
 	try {
 		return await navigator.clipboard.writeText(e), !0;
 	} catch {}
@@ -479,45 +498,45 @@ async function j(e) {
 	}
 	return t.remove(), n;
 }
-function M() {
-	clearTimeout(k), O?.classList.remove("is-open");
+function N() {
+	clearTimeout(A), k?.classList.remove("is-open");
 }
-function N(e, t, n) {
+function P(e, t, n) {
 	let r = (e) => Math.max(0, Math.min(1, e));
 	e.classList.add("is-transiting"), e.style.setProperty("--v-value", String(r(t))), n != null && e.style.setProperty("--v-secondary-value", String(r(n))), e.setAttribute("role", "progressbar"), e.setAttribute("aria-valuemin", "0"), e.setAttribute("aria-valuemax", "100"), e.setAttribute("aria-valuenow", String(Math.round(r(t) * 100)));
 }
-function P(e) {
+function F(e) {
 	return m(e, "spinner", () => (e.querySelector("svg") || (e.innerHTML = "<svg viewBox=\"0 0 28 28\" aria-hidden=\"true\"><circle cx=\"14\" cy=\"14\" r=\"11\"/></svg>"), e.hasAttribute("role") || e.setAttribute("role", "progressbar"), null));
 }
 //#endregion
 //#region src/index.js
-var F = [
+var I = [
 	[".v-button:not(.v-toast__action)", _],
 	[".v-fab", _],
 	[".v-icon-button", v],
 	[".v-checkbox, .v-radio, .v-switch", y],
 	[".v-slider", b],
 	[".v-field", S],
-	[".v-tabs", w],
-	[".v-menu[role=\"listbox\"]", T],
-	[".v-spinner", P],
+	[".v-tabs", T],
+	[".v-menu[role=\"listbox\"]", E],
+	[".v-spinner", F],
 	["svg[data-v-icon]", f]
 ];
-function I(e = document) {
-	for (let [t, n] of F) e.matches?.(t) && n(e), e.querySelectorAll(t).forEach((e) => n(e));
+function L(e = document) {
+	for (let [t, n] of I) e.matches?.(t) && n(e), e.querySelectorAll(t).forEach((e) => n(e));
 }
-function L(e = document.body) {
-	I(e);
+function R(e = document.body) {
+	L(e);
 	let t = new MutationObserver((e) => {
-		for (let t of e) for (let e of t.addedNodes) e.nodeType === 1 && I(e);
+		for (let t of e) for (let e of t.addedNodes) e.nodeType === 1 && L(e);
 	});
 	return t.observe(e, {
 		childList: !0,
 		subtree: !0
 	}), () => t.disconnect();
 }
-function R(e, t = document.documentElement) {
+function z(e, t = document.documentElement) {
 	e ? t.setAttribute("data-theme", e) : t.removeAttribute("data-theme");
 }
 //#endregion
-export { u as ICONS, o as Ripple, _ as attachButton, y as attachControl, S as attachField, v as attachIconButton, T as attachMenu, c as attachRipple, b as attachSlider, P as attachSpinner, w as attachTabs, D as closeDialog, j as copyText, f as fillIcon, M as hideToast, d as icon, I as init, L as observe, E as openDialog, i as outerOpacity, x as refreshSlider, l as rippleOf, N as setProgress, R as setTheme, A as toast, C as validateField, r as waveOpacity, n as waveRadius };
+export { u as ICONS, o as Ripple, _ as attachButton, y as attachControl, S as attachField, v as attachIconButton, E as attachMenu, c as attachRipple, b as attachSlider, F as attachSpinner, T as attachTabs, O as closeDialog, M as copyText, f as fillIcon, N as hideToast, d as icon, L as init, R as observe, D as openDialog, i as outerOpacity, x as refreshSlider, l as rippleOf, P as setProgress, z as setTheme, j as toast, w as validateField, r as waveOpacity, n as waveRadius };

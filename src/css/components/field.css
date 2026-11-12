@@ -116,8 +116,12 @@ textarea.v-field__input { height: auto; min-height: 24px; resize: none; overflow
 .v-field:has(.v-field__input:disabled) .v-field__line::before, .v-field.is-disabled .v-field__line::before { border-bottom-style: dashed; }
 .v-field__input:read-only:not(select) ~ .v-field__line::before { border-bottom-style: dotted; }
 
-/* select (paper-dropdown-menu look). The popup: see "select menu" below. */
-.v-field--select .v-field__input { padding-right: 24px; cursor: pointer; }
+/* select (paper-dropdown-menu look). The popup: see "select menu" below. The choice stays on one line: a longer one
+ * ends with an ellipsis before the arrow, the open menu shows it in full, and so does the select's title (js
+ * attachField: "Label: choice"). */
+.v-field--select .v-field__input {
+  padding-right: 24px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .v-field--select .v-field__input option { background: var(--v-surface-raised); color: var(--v-text); }
 .v-field--select::after {
   content: ""; position: absolute; right: 6px; top: 36px; width: 0; height: 0; pointer-events: none;
@@ -141,6 +145,12 @@ textarea.v-field__input { height: auto; min-height: 24px; resize: none; overflow
   .v-field--select:not(.v-field--native) .v-field__input::picker(select) { appearance: base-select; }
   .v-field--select:not(.v-field--native) .v-field__input {
     display: flex; align-items: center; min-block-size: 24px; border: 0; background: transparent; color: var(--v-text);
+  }
+  /* without a <button>, the chosen text sits in a box of the browser's own, which text-overflow does not reach: it
+   * wrapped onto a second line, over the underline. A one-line clamp ends that line with the ellipsis instead (it
+   * breaks between words, or inside a word longer than the field). */
+  .v-field--select:not(.v-field--native) .v-field__input:not(:has(> button)) {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; white-space: normal; overflow-wrap: anywhere;
   }
   .v-field--select:not(.v-field--native) .v-field__input::picker-icon { display: none; } /* the field draws its arrow */
   .v-field--select.v-field--no-float { --v-select-menu-lift: -12px; }  /* paper: 4px above the field when no label floats */

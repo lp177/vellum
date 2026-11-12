@@ -96,8 +96,29 @@ export function attachField(field) {
       if (autoValidate) validateField(field)
     }
     update()
-    return all(on(input, 'input', update))
+    return all(on(input, 'input', update), input.tagName === 'SELECT' ? attachSelectTitle(field, input) : null)
   })
+}
+// A select keeps its choice on one line (a longer one ends with an ellipsis, field.css); its title gives it in full
+// after the field's name, "Language: Auto (the answer's language)". Refreshed on change and when the pointer comes
+// over it (a framework may set the value or relabel without an event). Dropped while the picker is open: the options
+// of a customizable select are its children and would show it too. An author's own title is left alone.
+function attachSelectTitle(field, select) {
+  let mine = null
+  const flat = (s) => (s || '').replace(/\s+/g, ' ').trim()
+  const isOpen = () => { try { return select.matches(':open') } catch { return false } } // :open unknown: native popup
+  const sync = () => {
+    const current = select.getAttribute('title')
+    if (current !== null && current !== mine) return
+    const name = flat(field.querySelector('.v-field__label')?.textContent) || flat(select.getAttribute('aria-label'))
+    const value = [...select.selectedOptions].map((o) => flat(o.label || o.textContent)).filter(Boolean).join(', ')
+    mine = !value || isOpen() ? null : name ? `${name}: ${value}` : value
+    if (mine === null) select.removeAttribute('title')
+    else if (mine !== current) select.setAttribute('title', mine)
+  }
+  sync()
+  const detach = all(on(select, 'change', sync), on(select, 'input', sync), on(select, 'pointerover', sync), on(select, 'focus', sync))
+  return () => { detach(); if (mine !== null && select.getAttribute('title') === mine) select.removeAttribute('title') }
 }
 /** Validate with the native constraints (+ pattern), toggle .is-invalid, fill the error text. Returns validity. */
 export function validateField(field) {
