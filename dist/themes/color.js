@@ -51,6 +51,23 @@ export function onColor(bg) {
   return contrast(dark, bg) >= contrast(white, bg) ? dark : white
 }
 
+/** `color` moved toward `toward` (in 1 % steps) just enough to reach `ratio` against every color of `on`, the WCAG AA
+ *  ratio for body text by default. Where `toward` itself falls short (a palette whose text is faint on some of its
+ *  grounds), the walk goes on from it to black or white, whichever lies on its side; the most contrasting color last. */
+export function readable(color, toward, on, ratio = 4.5) {
+  const passes = (c) => on.every((g) => contrast(c, g) >= ratio)
+  for (let p = 100; p >= 0; p--) {
+    const c = mix(color, toward, p / 100)
+    if (passes(c)) return c
+  }
+  const end = luminance(toward) < Math.max(...on.map(luminance)) ? '#000000' : '#ffffff'
+  for (let p = 99; p >= 0; p--) {
+    const c = mix(toward, end, p / 100)
+    if (passes(c)) return c
+  }
+  return end
+}
+
 /** Dark enough that light text reads better than dark text (the WCAG crossover is L ≈ 0.18). */
 export const isDark = (color) => luminance(color) < 0.18
 

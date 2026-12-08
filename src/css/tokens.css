@@ -1,7 +1,7 @@
 /* Vellum — design tokens.
  *
  * Two layers:
- *   1. THEME BASE COLORS (themes/*.css): ~25 variables per theme, the only thing a theme defines.
+ *   1. THEME BASE COLORS (themes/*.css): 38 variables per theme, the only thing a theme defines.
  *   2. DERIVED TOKENS (below): elevation shadows, state layers, focus, disabled... all computed from the base colors.
  *
  * Derived tokens are declared on `:root, [data-theme]` on purpose: a custom property is resolved where it is declared,

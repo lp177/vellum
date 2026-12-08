@@ -21,10 +21,17 @@
   --v-on-warning: #282a36;
   --v-error: #ff5555;
   --v-on-error: #282a36;
+  --v-primary-fg: #caa8fa;
+  --v-secondary-fg: #ff94d1;
+  --v-success-fg: #50fa7b;
+  --v-info-fg: #8be9fd;
+  --v-warning-fg: #ffb86c;
+  --v-error-fg: #ff9b9b;
   --v-toolbar: #21222c;
   --v-on-toolbar: #f8f8f2;
   --v-inverse: #e3e3df;
   --v-on-inverse: #1c1d26;
+  --v-inverse-secondary: #994977;
   --v-focus: #d1b3fb;
   --v-shadow-rgb: 0 0 0;
   --v-shadow-key-alpha: 0.3;

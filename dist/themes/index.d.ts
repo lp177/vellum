@@ -21,5 +21,7 @@ export function gray(color: string): string
 export function luminance(color: string): number
 export function contrast(a: string, b: string): number
 export function onColor(bg: string): string
+/** `color` moved toward `toward` just enough to reach `ratio` (default 4.5) against every color of `on`. */
+export function readable(color: string, toward: string, on: string[], ratio?: number): string
 export function isDark(color: string): boolean
 export function rgbTriple(color: string): string

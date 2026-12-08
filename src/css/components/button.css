@@ -42,12 +42,12 @@
 .v-button:focus-visible { font-weight: 700; }
 .v-button .v-icon { width: 1.5em; height: 1.5em; margin-left: -0.15em; }
 
-.v-button--primary   { --_fg: var(--v-primary);   --_bg: var(--v-primary);   --_on: var(--v-on-primary); }
-.v-button--secondary { --_fg: var(--v-secondary); --_bg: var(--v-secondary); --_on: var(--v-on-secondary); }
-.v-button--success   { --_fg: var(--v-success);   --_bg: var(--v-success);   --_on: var(--v-on-success); }
-.v-button--info      { --_fg: var(--v-info);      --_bg: var(--v-info);      --_on: var(--v-on-info); }
-.v-button--warning   { --_fg: var(--v-warning);   --_bg: var(--v-warning);   --_on: var(--v-on-warning); }
-.v-button--error     { --_fg: var(--v-error);     --_bg: var(--v-error);     --_on: var(--v-on-error); }
+.v-button--primary   { --_fg: var(--v-primary-fg, var(--v-primary));   --_bg: var(--v-primary);   --_on: var(--v-on-primary); }
+.v-button--secondary { --_fg: var(--v-secondary-fg, var(--v-secondary)); --_bg: var(--v-secondary); --_on: var(--v-on-secondary); }
+.v-button--success   { --_fg: var(--v-success-fg, var(--v-success));   --_bg: var(--v-success);   --_on: var(--v-on-success); }
+.v-button--info      { --_fg: var(--v-info-fg, var(--v-info));      --_bg: var(--v-info);      --_on: var(--v-on-info); }
+.v-button--warning   { --_fg: var(--v-warning-fg, var(--v-warning));   --_bg: var(--v-warning);   --_on: var(--v-on-warning); }
+.v-button--error     { --_fg: var(--v-error-fg, var(--v-error));     --_bg: var(--v-error);     --_on: var(--v-on-error); }
 .v-button--link { text-decoration: underline; text-underline-offset: 3px; }
 
 /* raised: paper, lifted */
@@ -125,9 +125,9 @@
 .v-icon-button .v-icon { width: 100%; height: 100%; }
 .v-icon-button:focus-visible::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; opacity: 0.12; }
 .v-icon-button:disabled { color: var(--v-disabled-fg); cursor: default; pointer-events: none; }
-.v-icon-button--primary { color: var(--v-primary); }
-.v-icon-button--secondary { color: var(--v-secondary); }
-.v-icon-button--success { color: var(--v-success); }
-.v-icon-button--info { color: var(--v-info); }
-.v-icon-button--warning { color: var(--v-warning); }
-.v-icon-button--error { color: var(--v-error); }
+.v-icon-button--primary { color: var(--v-primary-fg, var(--v-primary)); }
+.v-icon-button--secondary { color: var(--v-secondary-fg, var(--v-secondary)); }
+.v-icon-button--success { color: var(--v-success-fg, var(--v-success)); }
+.v-icon-button--info { color: var(--v-info-fg, var(--v-info)); }
+.v-icon-button--warning { color: var(--v-warning-fg, var(--v-warning)); }
+.v-icon-button--error { color: var(--v-error-fg, var(--v-error)); }

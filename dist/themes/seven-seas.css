@@ -7,7 +7,7 @@
   --v-surface-raised: #f0f2dd;
   --v-text: #585e62;
   --v-heading: #585e62;
-  --v-text-2: #868a87;
+  --v-text-2: #62676a;
   --v-divider: #d6d7c6;
   --v-primary: #3d6868;
   --v-on-primary: #ffffff;
@@ -21,10 +21,17 @@
   --v-on-warning: #4b421d;
   --v-error: #ff7043;
   --v-on-error: #4d2214;
+  --v-primary-fg: #3a6363;
+  --v-secondary-fg: #2c6556;
+  --v-success-fg: #526142;
+  --v-info-fg: #3c515d;
+  --v-warning-fg: #675b27;
+  --v-error-fg: #964228;
   --v-toolbar: #3d6868;
   --v-on-toolbar: #ffffff;
   --v-inverse: #656c6e;
   --v-on-inverse: #edf4eb;
+  --v-inverse-secondary: #e2efec;
   --v-focus: #3d6868;
   --v-shadow-rgb: 0 0 0;
   --v-shadow-key-alpha: 0.14;

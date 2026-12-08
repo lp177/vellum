@@ -78,7 +78,7 @@ textarea.v-field__input { height: auto; min-height: 24px; resize: none; overflow
 }
 .v-field__input:focus:not(:placeholder-shown) ~ .v-field__label,
 .v-field--float .v-field__input:focus ~ .v-field__label,
-.v-field--select .v-field__input:focus ~ .v-field__label { color: var(--v-primary); }
+.v-field--select .v-field__input:focus ~ .v-field__label { color: var(--v-primary-fg, var(--v-primary)); }
 .v-field--no-float .v-field__input:not(:placeholder-shown) ~ .v-field__label { transform: none; width: 100%; visibility: hidden; }
 
 /* underline */
@@ -98,7 +98,7 @@ textarea.v-field__input { height: auto; min-height: 24px; resize: none; overflow
 /* helper / error / counter row */
 .v-field__meta { display: flex; gap: var(--v-space-2); min-height: 20px; font: var(--v-font-caption); color: var(--v-text-2); }
 .v-field__help { flex: 1; }
-.v-field__error { flex: 1; display: none; color: var(--v-error); }
+.v-field__error { flex: 1; display: none; color: var(--v-error-fg, var(--v-error)); }
 .v-field__counter { margin-left: auto; white-space: nowrap; }
 
 /* invalid (js validate(): .is-invalid; CSS :user-invalid for native constraints once the user interacted) */
@@ -106,10 +106,10 @@ textarea.v-field__input { height: auto; min-height: 24px; resize: none; overflow
 .v-field__input:user-invalid ~ .v-field__line::after {
   border-color: var(--v-error); transform: none; transition: transform var(--v-dur-field) var(--v-ease-standard);
 }
-.v-field.is-invalid .v-field__label, .v-field__input:user-invalid ~ .v-field__label { color: var(--v-error); }
+.v-field.is-invalid .v-field__label, .v-field__input:user-invalid ~ .v-field__label { color: var(--v-error-fg, var(--v-error)); }
 .v-field.is-invalid .v-field__error, .v-field__input:user-invalid ~ .v-field__meta .v-field__error { display: block; }
 .v-field.is-invalid .v-field__help, .v-field__input:user-invalid ~ .v-field__meta .v-field__help { display: none; }
-.v-field.is-invalid .v-field__counter { color: var(--v-error); }
+.v-field.is-invalid .v-field__counter { color: var(--v-error-fg, var(--v-error)); }
 
 /* disabled / read-only */
 .v-field:has(.v-field__input:disabled), .v-field.is-disabled { opacity: 0.33; pointer-events: none; }

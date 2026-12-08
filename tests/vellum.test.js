@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
-import { THEMES, CONTRACT, deriveTheme, themeCSS, slug, onColor, contrast, isDark } from '../src/themes/index.js'
+import { THEMES, CONTRACT, deriveTheme, themeCSS, slug, onColor, contrast, isDark, mix, readable } from '../src/themes/index.js'
 import { themeFile } from '../scripts/gen-themes.mjs'
 import { waveRadius, waveOpacity, outerOpacity } from '../src/js/ripple.js'
 import { attachTabs, attachMenu, attachField, validateField, toast, hideToast, setProgress, attachSlider } from '../src/js/components.js'
@@ -235,6 +235,32 @@ describe('theme derivation', () => {
     expect(isDark('#2b2b2b')).toBe(true)
     expect(isDark('#fbe995')).toBe(false)
     expect(contrast('#000', '#fff')).toBeCloseTo(21, 5)
+  })
+  it('moves a color toward another just enough to read', () => {
+    const c = readable('#7986cb', '#ffffff', ['#424242', '#4a4a4a'])
+    expect(contrast(c, '#4a4a4a')).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(c, '#4a4a4a')).toBeLessThan(4.7)                                    // no further than needed
+    expect(readable('#3f51b5', '#212121', ['#ffffff'])).toBe('#3f51b5')                 // already readable: unchanged
+    expect(contrast(readable('#cccccc', '#dddddd', ['#ffffff']), '#ffffff')).toBeGreaterThanOrEqual(4.5)   // past it, to black
+  })
+  it('makes accents as text, the toast action and secondary text read at 4.5:1 wherever the palette allows', () => {
+    const worst = (c, gs) => Math.min(...gs.map((g) => contrast(c, g)))
+    const accents = ['primary', 'secondary', 'success', 'info', 'warning', 'error']
+    for (const { id, spec, vars: v } of THEMES) {
+      const paper = [v.bg, v.surface, v['surface-raised']]
+      const grounds = [...paper, mix(v.primary, v.surface, 0.12), mix(v.primary, v.bg, 0.12)]
+      // a palette whose own text is faint on its grounds (gelati) has grounds no accent can read on either
+      const textReads = worst(v.text, grounds) >= 4.5
+      for (const a of accents) {
+        if (textReads) expect(worst(v[`${a}-fg`], [...grounds, mix(v[a], v.surface, 0.12)]), `${id} ${a}-fg`).toBeGreaterThanOrEqual(4.5)
+      }
+      if (textReads && !('text-2' in spec)) expect(worst(v['text-2'], paper), `${id} text-2`).toBeGreaterThanOrEqual(4.5)
+      if (contrast(v['on-inverse'], v.inverse) >= 4.5) expect(contrast(v['inverse-secondary'], v.inverse), `${id} toast action`).toBeGreaterThanOrEqual(4.5)
+    }
+    for (const id of ['light', 'dark']) {
+      const v = THEMES.find((t) => t.id === id).vars
+      expect(worst(v['text-2'], [v.bg, v.surface, v['surface-raised']]), `${id} text-2`).toBeGreaterThanOrEqual(4.5)
+    }
   })
   it('turns a name into a theme id', () => {
     expect(slug('Ångström Blue 2')).toBe('angstrom-blue-2')

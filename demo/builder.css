@@ -21,7 +21,7 @@ body .bld-views { display: none; flex: none; background: var(--v-surface); box-s
 .bld-start { display: flex; flex-direction: column; gap: 0; margin-bottom: 8px; }
 
 .bld-group { padding: 8px 0 4px; border-top: 1px solid var(--v-divider); }
-.bld-group__title { font: var(--v-font-body2) !important; color: var(--v-primary) !important; text-transform: uppercase; letter-spacing: 0.06em; margin: 8px 0 4px !important; }
+.bld-group__title { font: var(--v-font-body2) !important; color: var(--v-primary-fg) !important; text-transform: uppercase; letter-spacing: 0.06em; margin: 8px 0 4px !important; }
 
 /* one color: swatch | label + variable | hex | contrast | auto / reset */
 .bld-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) 7.2em 4.6em 40px; align-items: center; gap: 0 10px; min-height: 48px; }

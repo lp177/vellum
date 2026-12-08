@@ -20,8 +20,10 @@ const GROUPS = [
   ['States', [['success', 'Success', 'surface'], ['on-success', 'Text on success', 'success'], ['info', 'Info', 'surface'],
     ['on-info', 'Text on info', 'info'], ['warning', 'Warning', 'surface'], ['on-warning', 'Text on warning', 'warning'],
     ['error', 'Error', 'surface'], ['on-error', 'Text on error', 'error']]],
+  ['Accents as text (links, flat buttons, labels, chips)', [['primary-fg', 'Primary', 'surface'], ['secondary-fg', 'Secondary', 'surface'],
+    ['success-fg', 'Success', 'surface'], ['info-fg', 'Info', 'surface'], ['warning-fg', 'Warning', 'surface'], ['error-fg', 'Error', 'surface']]],
   ['Toolbar and tabs', [['toolbar', 'Background'], ['on-toolbar', 'Text', 'toolbar']]],
-  ['Notification (toast)', [['inverse', 'Background', 'bg'], ['on-inverse', 'Text', 'inverse']]],
+  ['Notification (toast)', [['inverse', 'Background', 'bg'], ['on-inverse', 'Text', 'inverse'], ['inverse-secondary', 'Action', 'inverse']]],
   ['Keyboard focus', [['focus', 'Focus ring', 'bg']]],
 ]
 const EFFECTS = [['shadow-key-alpha', 'Key shadow'], ['shadow-ambient-alpha', 'Ambient shadow'], ['shadow-umbra-alpha', 'Contact shadow'],
@@ -97,7 +99,7 @@ function render() {
     if (reset) reset.hidden = derived
     const p = r.dataset.partner, ratio = r.querySelector('.bld-ratio')
     if (p) {
-      const c = contrast(v, full[p]), need = ['divider', 'focus'].includes(k) ? 1.3 : k.startsWith('on-') || ['text', 'heading', 'text-2'].includes(k) ? 4.5 : 3
+      const c = contrast(v, full[p]), need = ['divider', 'focus'].includes(k) ? 1.3 : k.startsWith('on-') || k.endsWith('-fg') || ['text', 'heading', 'text-2', 'inverse-secondary'].includes(k) ? 4.5 : 3
       ratio.textContent = `${c.toFixed(1)}:1`
       ratio.className = `bld-ratio v-chip v-chip--small ${c >= need ? 'v-chip--success' : c >= need * 0.66 ? 'v-chip--warning' : 'v-chip--error'}`
     }
