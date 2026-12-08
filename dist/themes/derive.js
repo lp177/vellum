@@ -17,8 +17,11 @@ export const INPUTS = ['bg', 'surface', 'text', 'primary', 'secondary', 'success
 export const ALPHAS = ['shadow-key-alpha', 'shadow-ambient-alpha', 'shadow-umbra-alpha', 'scrim-alpha', 'ripple-alpha']
 const ACCENTS = ['primary', 'secondary', 'success', 'info', 'warning', 'error']
 
-// Text lands on the page, on paper, on raised paper and on the primary tint of a selection (--v-selected).
-const grounds = (t) => [t.bg, t.surface, t['surface-raised'], mix(t.primary, t.surface, 0.12), mix(t.primary, t.bg, 0.12)]
+// Text lands on the page, on paper, on raised paper and on the primary tint of a selection (--v-selected), hovered too
+// (--v-hover over it).
+const selected = (t, ground) => mix(t.primary, ground, 0.12)
+const grounds = (t) => [t.bg, t.surface, t['surface-raised'], selected(t, t.surface), selected(t, t.bg),
+  mix(t.text, selected(t, t.surface), 0.06)]
 
 /** Derivation rules, each from the already-resolved theme `t` (inputs first, then these in order). */
 const RULES = {

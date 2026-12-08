@@ -120,7 +120,7 @@ A test checks that every theme in `src/css/themes/` defines all of them.
 | `--v-divider` | lines; also the neutral that disabled colors and tracks derive from |
 | `--v-primary` / `--v-on-primary` | accent, and text on it |
 | `--v-secondary`, `--v-success`, `--v-info`, `--v-warning`, `--v-error` (+ `--v-on-*`) | color variants |
-| `--v-primary-fg`, `--v-secondary-fg`, `--v-success-fg`, `--v-info-fg`, `--v-warning-fg`, `--v-error-fg` | an accent used as text (links, flat buttons, labels, chips): readable at 4.5:1 on the page, paper, raised paper and tints |
+| `--v-primary-fg`, `--v-secondary-fg`, `--v-success-fg`, `--v-info-fg`, `--v-warning-fg`, `--v-error-fg` | an accent used as text (links, flat buttons, labels, chips): readable at 4.5:1 on the page, paper, raised paper, a selection (hovered too) and its chip tint |
 | `--v-toolbar` / `--v-on-toolbar` | app bar and `--primary` tabs |
 | `--v-inverse` / `--v-on-inverse` / `--v-inverse-secondary` | toast, and its action |
 | `--v-focus` | keyboard focus ring |

@@ -248,7 +248,7 @@ describe('theme derivation', () => {
     const accents = ['primary', 'secondary', 'success', 'info', 'warning', 'error']
     for (const { id, spec, vars: v } of THEMES) {
       const paper = [v.bg, v.surface, v['surface-raised']]
-      const grounds = [...paper, mix(v.primary, v.surface, 0.12), mix(v.primary, v.bg, 0.12)]
+      const grounds = [...paper, mix(v.primary, v.surface, 0.12), mix(v.primary, v.bg, 0.12), mix(v.text, mix(v.primary, v.surface, 0.12), 0.06)]
       // a palette whose own text is faint on its grounds (gelati) has grounds no accent can read on either
       const textReads = worst(v.text, grounds) >= 4.5
       for (const a of accents) {
