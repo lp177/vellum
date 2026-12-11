@@ -322,14 +322,11 @@ function T(e) {
 	return m(e, "tabs", () => {
 		let t = e.classList.contains("v-tabs--nav"), n = () => [...e.querySelectorAll(":scope > .v-tab")], r = e.querySelector(":scope > .v-tabs__bar");
 		r || (r = document.createElement("span"), r.className = "v-tabs__bar", r.setAttribute("aria-hidden", "true"), e.appendChild(r));
-		let i = e.classList.contains("v-tabs--no-ink") ? [] : n().map((e) => c(e, {})), a = t ? n().find((e) => e.hasAttribute("data-selected") || e.getAttribute("aria-current") === "page") || null : n().find((e) => e.getAttribute("aria-selected") === "true") || n()[0], o = (t) => {
-			let n = e.scrollWidth || 1;
-			return {
-				left: t.offsetLeft / n * 100,
-				width: t.offsetWidth / n * 100
-			};
-		}, s = (e, t) => {
-			r.style.transform = `translateX(${t}%) scaleX(${e / 100})`;
+		let i = e.classList.contains("v-tabs--no-ink") ? [] : n().map((e) => c(e, {})), a = t ? n().find((e) => e.hasAttribute("data-selected") || e.getAttribute("aria-current") === "page") || null : n().find((e) => e.getAttribute("aria-selected") === "true") || n()[0], o = (e) => ({
+			left: e.offsetLeft,
+			width: e.offsetWidth
+		}), s = (e, t) => {
+			r.style.transform = `translateX(${t}px) scaleX(${e / (r.offsetWidth || 1)})`;
 		}, l = () => {
 			if (r.classList.remove("expand", "contract"), a) {
 				let e = o(a);
@@ -340,7 +337,7 @@ function T(e) {
 		}, d = (t, i = !1) => {
 			if (t && (t.disabled || t.getAttribute("aria-disabled") === "true")) return;
 			if (t === a) {
-				u(t);
+				u(t), t && !r.classList.contains("expand") && !r.classList.contains("contract") && l();
 				return;
 			}
 			let c = a;
@@ -361,8 +358,8 @@ function T(e) {
 				l();
 				return;
 			}
-			let d = e.scrollWidth || 1, f = c.getBoundingClientRect(), p = t.getBoundingClientRect(), m = e.getBoundingClientRect();
-			r.classList.remove("contract"), r.classList.add("expand"), n().indexOf(c) < n().indexOf(t) ? s((p.right - f.left) / d * 100 - 5, (f.left - m.left + e.scrollLeft) / d * 100) : s((f.right - p.left) / d * 100 - 5, (p.left - m.left + e.scrollLeft) / d * 100 + 5);
+			let d = o(c), f = o(t), p = .05 * (r.offsetWidth || 0);
+			r.classList.remove("contract"), r.classList.add("expand"), n().indexOf(c) < n().indexOf(t) ? s(f.left + f.width - d.left - p, d.left) : s(d.left + d.width - f.left - p, f.left + p);
 		}, f = (e) => {
 			if (e.target === r) {
 				if (r.classList.contains("expand") && a) {

@@ -84,6 +84,30 @@ describe('navigation tabs (.v-tabs--nav)', () => {
     expect(list.querySelectorAll('[data-selected]').length).toBe(0)
     expect(seen).toEqual([1, -1])
   })
+
+  it('places the bar in pixels from the start of the tabs, also when they scroll past the visible width', () => {
+    // 300 px visible, three tabs of 200 px: the bar (width 100 %) is as wide as the visible part, not as the tabs.
+    document.body.innerHTML = `<nav class="v-tabs v-tabs--nav v-tabs--scrollable v-tabs--no-slide"><a class="v-tab" href="#a">A</a><a class="v-tab" href="#b">B</a><a class="v-tab" href="#c" aria-current="page">C</a><span class="v-tabs__bar"></span></nav>`
+    const list = document.querySelector('nav')
+    const box = (el, props) => { for (const [k, v] of Object.entries(props)) Object.defineProperty(el, k, { value: v, configurable: true }) }
+    const [, , c] = [...list.querySelectorAll('.v-tab')]
+    box(list, { scrollWidth: 600, clientWidth: 300 })
+    list.querySelectorAll('.v-tab').forEach((t, i) => box(t, { offsetLeft: i * 200, offsetWidth: 200 }))
+    box(list.querySelector('.v-tabs__bar'), { offsetWidth: 300 })
+    const placed = () => {
+      const [, left, scale] = list.querySelector('.v-tabs__bar').style.transform.match(/^translateX\((-?[\d.]+)px\) scaleX\(([\d.]+)\)$/) ?? []
+      return [Number(left), Math.round(Number(scale) * 300)]
+    }
+    attachTabs(list)
+    expect(placed()).toEqual([400, 200])
+    list.vSelect(0)
+    expect(placed()).toEqual([0, 200])
+    list.vSelect(2)
+    // The web fonts widen the tab: the app confirms the same tab again, and the bar follows.
+    box(c, { offsetLeft: 400, offsetWidth: 230 })
+    list.vSelect(2)
+    expect(placed()).toEqual([400, 230])
+  })
 })
 
 describe('menu / listbox', () => {

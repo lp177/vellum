@@ -149,11 +149,11 @@ export function attachTabs(list) {
     let current = nav
       ? tabs().find((t) => t.hasAttribute('data-selected') || t.getAttribute('aria-current') === 'page') || null
       : tabs().find((t) => t.getAttribute('aria-selected') === 'true') || tabs()[0]
-    const pos = (t) => {
-      const w = list.scrollWidth || 1
-      return { left: (t.offsetLeft / w) * 100, width: (t.offsetWidth / w) * 100 }
-    }
-    const place = (width, left) => { bar.style.transform = `translateX(${left}%) scaleX(${width / 100})` }
+    // In pixels from the start of the tabs (the list is their offsetParent): the bar spans the list's visible width,
+    // while scrolling tabs (.v-tabs--scrollable) span more, so a share of scrollWidth applied to the bar's own width
+    // shrank and shifted it as soon as the tabs overflowed.
+    const pos = (t) => ({ left: t.offsetLeft, width: t.offsetWidth })
+    const place = (width, left) => { bar.style.transform = `translateX(${left}px) scaleX(${width / (bar.offsetWidth || 1)})` }
     const rest = () => {
       bar.classList.remove('expand', 'contract')
       if (current) { const p = pos(current); place(p.width, p.left) } else place(0, 0)
@@ -166,7 +166,13 @@ export function attachTabs(list) {
     }
     const select = (tab, focus = false) => {
       if (tab && (tab.disabled || tab.getAttribute('aria-disabled') === 'true')) return
-      if (tab === current) { mark(tab); return } // re-mark: cheap, and repairs markup a framework re-rendered
+      // Re-mark (cheap, and repairs markup a framework re-rendered) and re-place: the app confirms its tab again once
+      // the web fonts changed the widths, which resize no list.
+      if (tab === current) {
+        mark(tab)
+        if (tab && !bar.classList.contains('expand') && !bar.classList.contains('contract')) rest()
+        return
+      }
       const old = current
       mark(tab)
       current = tab
@@ -178,11 +184,11 @@ export function attachTabs(list) {
       }
       const slide = !list.classList.contains('v-tabs--no-slide') && old
       if (!slide) { rest(); return }
-      const w = list.scrollWidth || 1, m = 5
-      const o = old.getBoundingClientRect(), n = tab.getBoundingClientRect(), lr = list.getBoundingClientRect()
+      // The stretch from the old tab to the new one, short of a margin of 5 % of the visible width.
+      const o = pos(old), n = pos(tab), m = 0.05 * (bar.offsetWidth || 0)
       bar.classList.remove('contract'); bar.classList.add('expand')
-      if (tabs().indexOf(old) < tabs().indexOf(tab)) place(((n.right - o.left) / w) * 100 - m, ((o.left - lr.left + list.scrollLeft) / w) * 100)
-      else place(((o.right - n.left) / w) * 100 - m, ((n.left - lr.left + list.scrollLeft) / w) * 100 + m)
+      if (tabs().indexOf(old) < tabs().indexOf(tab)) place(n.left + n.width - o.left - m, o.left)
+      else place(o.left + o.width - n.left - m, n.left + m)
     }
     const onEnd = (e) => {
       if (e.target !== bar) return
